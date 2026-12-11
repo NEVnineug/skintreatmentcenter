@@ -358,8 +358,9 @@ const CLINIC_LD = {
 
 function layout({ file, title, desc, body, active, ld = [], noindex = false }) {
   const depth = file.split('/').length - 1;
-  // 404 is served from arbitrary URLs, so it must use root-absolute paths
-  REL = file === '404.html' ? '/' : '../'.repeat(depth);
+  // 404 is served from arbitrary URLs: its links resolve against a <base> set at runtime
+  // (domain root in production, /skintreatmentcenter/ on GitHub Pages)
+  REL = '../'.repeat(depth);
   const canonicalPath = file.replace(/index\.html$/, '');
   const canonical = `${SITE.url}/${canonicalPath}`;
   const content = body();
@@ -367,6 +368,7 @@ function layout({ file, title, desc, body, active, ld = [], noindex = false }) {
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+${file === '404.html' ? `<script>document.write('<base href="' + (location.pathname.indexOf('/skintreatmentcenter/') === 0 ? '/skintreatmentcenter/' : '/') + '">');</script>` : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -964,8 +966,8 @@ function notFound() {
     <h1 class="h1">Сторінку не знайдено</h1>
     <p class="phero__lede">Можливо, її було переміщено. Перейдіть на головну або оберіть послугу.</p>
     <div class="thanks__cta">
-      ${btn('На головну', { href: '/', cls: 'btn--primary' })}
-      ${btn('Усі послуги', { href: '/poslugy/', cls: 'btn--outline' })}
+      ${btn('На головну', { href: u(), cls: 'btn--primary' })}
+      ${btn('Усі послуги', { href: u('poslugy/'), cls: 'btn--outline' })}
     </div>
   </div>
 </section>`,

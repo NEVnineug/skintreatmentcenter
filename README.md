@@ -3,7 +3,7 @@
 Новий сайт дерматологічної клініки [Skin Treatment Center](https://skintreatmentcenter.com.ua/) (Львів).
 Аналіз оригіналу, бренд-система та рішення — у [AUDIT.md](AUDIT.md).
 
-Готовий сайт лежить у `docs/` (статичні файли, без серверної частини) і може бути розміщений на будь-якому хостингу або GitHub Pages (Settings → Pages → гілка, папка `/docs`).
+Готовий сайт лежить у `docs/` (статичні файли, без серверної частини) і може бути розміщений на будь-якому хостингу або GitHub Pages (workflow `.github/workflows/static.yml` публікує `docs/` на GitHub Pages).
 
 ## Структура
 
@@ -37,4 +37,4 @@ npm run qa                            # при запущеному serve; по�
 (`/wp-json/contact-form-7/v1/contact-forms/962/feedback`), тож заявки надходять так само, як і раніше.
 Якщо сайт переїде з WordPress, замініть `SITE.form.endpoint` у `src/data.mjs` (наприклад, на Telegram-бота або CRM).
 
-`404.html` використовує шляхи від кореня домену — розраховано на розміщення в корені `skintreatmentcenter.com.ua`.
+`404.html` визначає базовий шлях під час роботи: корінь домену або `/skintreatmentcenter/` на GitHub Pages.
